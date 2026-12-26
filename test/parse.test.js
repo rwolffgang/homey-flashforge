@@ -107,3 +107,19 @@ function lengde(n) {
   b.writeUInt32BE(n);
   return b;
 }
+
+test('parseTemperatures bruker dysen for en kald plate', () => {
+  const t = parse.parseTemperatures('CMD M105 Received.\r\nT0:22/0 B:10/0\r\nok\r\n');
+  assert.deepStrictEqual(t.bed, { current: 22, target: 0 });
+});
+
+test('parseTemperatures lar en plate i bruk eller en varm dyse vaere', () => {
+  assert.strictEqual(parse.parseTemperatures('T0:22/0 B:10/60\r\nok').bed.current, 10);
+  assert.strictEqual(parse.parseTemperatures('T0:200/200 B:10/0\r\nok').bed.current, 10);
+  assert.strictEqual(parse.parseTemperatures('T0:30/0 B:45/0\r\nok').bed.current, 45);
+});
+
+test('parseStatus leser umlauter i filnavnet', () => {
+  const latin1 = Buffer.from('CMD M119 Received.\r\nMachineStatus: BUILDING_FROM_SD\r\nCurrentFile: Lochhülse.gx\r\nok\r\n', 'utf8').toString('latin1');
+  assert.strictEqual(parse.parseStatus(latin1).currentFile, 'Lochhülse.gx');
+});

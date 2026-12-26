@@ -100,8 +100,8 @@ class AdventurerDevice extends Homey.Device {
 
   nesteIntervall() {
     const skriver = this.tilstand === 'printing' || this.tilstand === 'paused';
-    const sek = skriver ? (this.getSetting('poll_printing') || 10) : (this.getSetting('poll_idle') || 60);
-    return Math.max(3, sek) * 1000;
+    const sek = skriver ? (this.getSetting('poll_printing') || 60) : (this.getSetting('poll_idle') || 600);
+    return Math.max(30, sek) * 1000;
   }
 
   async lesAv() {

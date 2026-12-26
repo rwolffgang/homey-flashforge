@@ -296,8 +296,11 @@
                 "en": "While printing",
                 "no": "Under utskrift"
               },
-              "value": 10,
-              "min": 3,
+              "hint": {
+                "en": "The printer handles only a few thousand connections before it needs a restart, and every reading opens one. 60 s stays well below that, even in long prints."
+              },
+              "value": 60,
+              "min": 30,
               "max": 300,
               "units": {
                 "en": "s"
@@ -310,8 +313,8 @@
                 "en": "While idle",
                 "no": "I hvile"
               },
-              "value": 60,
-              "min": 5,
+              "value": 600,
+              "min": 60,
               "max": 3600,
               "units": {
                 "en": "s"
