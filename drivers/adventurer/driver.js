@@ -77,8 +77,8 @@ class AdventurerDriver extends Homey.Driver {
           port: DEFAULT_PORT,
           camera_enabled: true,
           camera_port: DEFAULT_CAMERA_PORT,
-          poll_printing: 10,
-          poll_idle: 60,
+          poll_printing: 60,
+          poll_idle: 600,
         },
       };
     });

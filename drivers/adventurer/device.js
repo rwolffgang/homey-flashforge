@@ -21,6 +21,7 @@ class AdventurerDevice extends Homey.Device {
     this.poll = null;
 
     await this.migrerCapabilities();
+    await this.migrerAvlesning();
 
     this.klient = new FlashforgeClient({
       host: this.getSetting('host'),
@@ -47,6 +48,22 @@ class AdventurerDevice extends Homey.Device {
     for (const c of skalHa) {
       if (!this.hasCapability(c)) await this.addCapability(c).catch((e) => this.error(`addCapability ${c}:`, e.message));
     }
+  }
+
+  /**
+   * Devices paired before 1.0.1 got 10 s and 60 s. Each reading opens a
+   * connection, and the Adventurer 3 refused all new ones after about 3,400
+   * within ten hours, so those old defaults move to 60 s and 600 s, once.
+   */
+  async migrerAvlesning() {
+    if (this.getStoreValue('poll_migrated')) return;
+    const nye = {};
+    if ((this.getSetting('poll_printing') || 0) <= 10) nye.poll_printing = 60;
+    if ((this.getSetting('poll_idle') || 0) <= 60) nye.poll_idle = 600;
+    if (Object.keys(nye).length) {
+      await this.setSettings(nye).catch((e) => this.error('setSettings:', e.message));
+    }
+    await this.setStoreValue('poll_migrated', true).catch(() => {});
   }
 
   async onUninit() {
