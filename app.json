@@ -767,6 +767,36 @@
             }
           }
         ]
+      },
+      {
+        "id": "watch_closely",
+        "title": {
+          "en": "Watch the printer closely",
+          "de": "Drucker engmaschig beobachten",
+          "no": "Følg skriveren tett"
+        },
+        "titleFormatted": {
+          "en": "Watch the printer closely for [[minutes]] minutes",
+          "de": "Drucker [[minutes]] Minuten lang engmaschig beobachten",
+          "no": "Følg skriveren tett i [[minutes]] minutter"
+        },
+        "hint": {
+          "en": "Reads the printer every minute for this long, even when it is idle or was off, so that a short print right after switching it on is seen and its end triggers 'A print finishes'. Use it in a Flow that starts when the printer's socket is switched on. It is an app card, not a device card, because Homey won't run a device's cards while the device shows as unavailable, which it does right after the printer was off.",
+          "de": "Fragt den Drucker so lange jede Minute ab, auch im Leerlauf oder wenn er aus war. So wird auch ein kurzer Druck gleich nach dem Einschalten gesehen und sein Ende löst 'Ein Druck ist fertig' aus. Gedacht für einen Flow, der startet, wenn die Steckdose des Druckers eingeschaltet wird. Es ist eine App-Karte, keine Gerätekarte: Homey führt Karten eines Geräts nicht aus, solange es als nicht verfügbar gilt, und das ist es direkt nach dem Ausschalten.",
+          "no": "Leser skriveren hvert minutt så lenge, også når den står stille eller var avslått, slik at en kort utskrift rett etter at den slås på blir sett og slutten utløser 'En utskrift er ferdig'."
+        },
+        "args": [
+          {
+            "type": "number",
+            "name": "minutes",
+            "min": 1,
+            "max": 240,
+            "step": 1,
+            "placeholder": {
+              "en": "30"
+            }
+          }
+        ]
       }
     ]
   }

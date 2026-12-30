@@ -19,6 +19,7 @@ class AdventurerDevice extends Homey.Device {
     this.meldtUte = false;
     this.eta = new EtaEstimator();
     this.poll = null;
+    this.tettTil = 0;            // until when (ms) to read every minute; see folgTett()
 
     await this.migrerCapabilities();
     await this.migrerAvlesning();
@@ -116,9 +117,25 @@ class AdventurerDevice extends Homey.Device {
   }
 
   nesteIntervall() {
-    const skriver = this.tilstand === 'printing' || this.tilstand === 'paused';
+    const skriver = this.tilstand === 'printing' || this.tilstand === 'paused'
+      || Date.now() < this.tettTil;
     const sek = skriver ? (this.getSetting('poll_printing') || 60) : (this.getSetting('poll_idle') || 600);
     return Math.max(30, sek) * 1000;
+  }
+
+  /**
+   * Read every minute for a while, whatever the state. Idle, the printer is
+   * read only every ten minutes, so a short print started right after the
+   * socket is switched on could begin and end between two readings, and
+   * "A print finishes" (which switches the socket off again) never fired.
+   * A Flow on the socket's "turned on" runs this card. The first reading
+   * waits 30 s, about what the printer needs to boot.
+   */
+  async folgTett(minuten) {
+    const min = Math.min(240, Math.max(1, Number(minuten) || 30));
+    this.tettTil = Date.now() + min * 60 * 1000;
+    this.log(`folg tett i ${min} min`);
+    this.plan(30 * 1000);
   }
 
   async lesAv() {

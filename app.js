@@ -54,6 +54,15 @@ class FlashforgeApp extends Homey.App {
         .filter((f) => f.name.toLowerCase().includes(sok.toLowerCase()));
     });
 
+    // An app card, not a device card: Homey refuses to run a device's cards
+    // while the device is unavailable, and right after the socket is switched
+    // on the printer still is, from the readings that failed while it was off.
+    this.homey.flow.getActionCard('watch_closely')
+      .registerRunListener(async (args) => {
+        const enheter = this.homey.drivers.getDriver('adventurer').getDevices();
+        await Promise.all(enheter.map((enhet) => enhet.folgTett(args.minutes)));
+      });
+
     this.homey.flow.getActionCard('take_snapshot')
       .registerRunListener(async (args) => {
         const bilde = await args.device.lagSnapshot();
