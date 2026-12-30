@@ -168,6 +168,13 @@ class AdventurerDevice extends Homey.Device {
     const forrigeTilstand = this.tilstand;
     const forrigeFramdrift = this.framdrift;
 
+    // The state comes first: setting a temperature below can fire a Flow at
+    // once (e.g. "nozzle below 50 °C"), and its conditions ("is printing")
+    // read this.tilstand. Set later, they saw the state of the previous
+    // reading, ten minutes old when idle, and a print that had just started
+    // counted as idle, so the socket was switched off under it.
+    this.tilstand = state;
+
     // --- temperaturer -------------------------------------------------
     if (temps.nozzle) {
       await this.sett('measure_temperature.nozzle', temps.nozzle.current);
